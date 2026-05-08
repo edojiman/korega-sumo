@@ -1,10 +1,13 @@
 :root {
-  --lp-max-width: 480px;
-  --cta-page1-bottom: 10%;
-  --cta-page5-bottom: 8%;
-  --cta-left: 10%;
-  --cta-width: 80%;
-  --cta-height: 12%;
+  --lp-max-width: 430px;
+  --fv-cta-top: 88.4%;
+  --fv-cta-left: 7%;
+  --fv-cta-width: 86%;
+  --fv-cta-height: 6.1%;
+  --rules-cta-top: 81.7%;
+  --rules-cta-left: 7%;
+  --rules-cta-width: 86%;
+  --rules-cta-height: 5.9%;
 }
 
 *,
@@ -21,28 +24,24 @@ html {
 
 body {
   margin: 0;
+  min-width: 320px;
   min-height: 100%;
+  overflow-x: hidden;
   background: #000;
   color: #fff;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-a {
-  color: inherit;
 }
 
 .lp {
   width: 100%;
   max-width: var(--lp-max-width);
   margin: 0 auto;
-  background: #000;
   overflow: hidden;
+  background: #000;
 }
 
 .lp-section {
   position: relative;
-  width: 100%;
-  max-width: var(--lp-max-width);
   margin: 0;
   padding: 0;
   line-height: 0;
@@ -50,47 +49,36 @@ a {
 }
 
 .lp-section img {
+  display: block;
   width: 100%;
   max-width: var(--lp-max-width);
   height: auto;
-  display: block;
   margin: 0;
-  object-fit: cover;
   border: 0;
 }
 
-.page1 .real-cta {
-  bottom: var(--cta-page1-bottom);
-}
-
-.page5 .real-cta {
-  bottom: var(--cta-page5-bottom);
-}
-
-.real-cta {
+.cta-hit-area {
   position: absolute;
-  z-index: 10;
-  left: var(--cta-left);
-  width: var(--cta-width);
-  height: var(--cta-height);
   display: block;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  line-height: 1.15;
-  text-decoration: none;
-  color: transparent;
   background: transparent;
-  box-shadow: none;
-  text-indent: -9999px;
-  overflow: hidden;
+  opacity: 0;
+  z-index: 10;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.real-cta:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.85);
-  outline-offset: 2px;
+.fv-cta {
+  top: var(--fv-cta-top);
+  left: var(--fv-cta-left);
+  width: var(--fv-cta-width);
+  height: var(--fv-cta-height);
+}
+
+.rules-cta {
+  top: var(--rules-cta-top);
+  left: var(--rules-cta-left);
+  width: var(--rules-cta-width);
+  height: var(--rules-cta-height);
 }
 
 .visually-hidden {
@@ -103,22 +91,4 @@ a {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-@media (max-width: 359px) {
-  .real-cta {
-    left: var(--cta-left);
-    width: var(--cta-width);
-  }
-}
-
-@media (min-width: 481px) {
-  body {
-    display: flex;
-    justify-content: center;
-  }
-
-  .lp {
-    box-shadow: 0 0 36px rgba(255, 205, 83, 0.14);
-  }
 }
